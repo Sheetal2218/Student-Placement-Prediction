@@ -8,11 +8,18 @@ import os
 from datetime import datetime
 from io import BytesIO
 import matplotlib.pyplot as plt
-
+import subprocess
+import sys
 
 # Load model
 @st.cache_resource
 def load_model(path="models/random_forest_model.pkl"):
+
+    subprocess.run(
+        [sys.executable, "train_model.py"],
+        check=True
+    )
+
     return joblib.load(path)
 
 model = load_model()
